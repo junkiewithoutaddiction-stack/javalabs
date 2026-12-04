@@ -1,34 +1,37 @@
 package main;
 
-import the_newest_scrolls.CharClass;
+import mobile.TariffPlan;
 
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Warrior: " + CharClass.WARRIOR.getinfo());
-        System.out.println("Is Mage a magic class? " + CharClass.MAGE.isMagic());
-        System.out.println("Is Rogue a magic class? " + CharClass.ROGUE.isMagic());
+        // 1. Прямое обращение к конкретному тарифу
+        System.out.println("Basic plan: " + TariffPlan.BASIC.getDetails());
 
-        CharClass[] all = CharClass.values();
-        for (int i = 0; i < all.length; i++) {
-            System.out.println(all[i].getinfo());
+        // 2. Проверка логического поля через геттер
+        System.out.println("Is Premium unlimited? " + TariffPlan.PREMIUM.isUnlimitedCalls());
+        System.out.println("Is Standard unlimited? " + TariffPlan.STANDARD.isUnlimitedCalls());
+
+        // 3. Встроенный метод values() - получаем массив всех тарифов
+        TariffPlan[] allPlans = TariffPlan.values();
+        
+        // 4. Цикл for для вывода всех тарифов
+        for (int i = 0; i < allPlans.length; i++) {
+            System.out.println(allPlans[i].getDetails());
         }
 
-        for (int i = 0; i < all.length; i++) {
-            System.out.println("name() = " + all[i].name() + ", ordinal() = " + all[i].ordinal());
+        // 5. Встроенные методы name() и ordinal()
+        for (int i = 0; i < allPlans.length; i++) {
+            System.out.println("name() = " + allPlans[i].name() + ", ordinal() = " + allPlans[i].ordinal());
         }
 
-        CharClass selected = CharClass.valueOf("MAGE");
-        System.out.println("Selected class: " + selected.getinfo());
+        // 6. Встроенный метод valueOf() - поиск по строке
+        TariffPlan selected = TariffPlan.valueOf("PREMIUM");
+        System.out.println("Selected plan: " + selected.getDetails());
 
-        CharClass a = CharClass.WARRIOR;
-        CharClass b = CharClass.valueOf("WARRIOR");
+        // 7. Сравнение через == и equals()
+        TariffPlan a = TariffPlan.BASIC;
+        TariffPlan b = TariffPlan.valueOf("BASIC");
         System.out.println("a == b ? " + (a == b));           
         System.out.println("a.equals(b) ? " + a.equals(b));   
-
-        try {
-            CharClass.valueOf("BOMBARDIER");
-        } catch (IllegalArgumentException e) {
-            System.out.println("No such class. Play another game.");
-        }
     }
 }

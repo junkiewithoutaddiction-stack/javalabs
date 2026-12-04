@@ -3,19 +3,21 @@ package fantasy;
 public class Elf extends Creature {
     private int age;
 
-    public Elf(String name, int age) {
-        super(name);
+    // Теперь конструктор Эльфа требует оружие, чтобы передать его родителю
+    public Elf(String name, int age, String weapon) {
+        super(name, weapon); // <--- ПЕРЕДАЕМ ИМЯ И ОРУЖИЕ РОДИТЕЛЮ
         this.age = age;
     }
 
     @Override
     public void performAction() {
-        System.out.println("Elf " + name + " is shooting a bow.");
+        // Используем оружие, которое лежит в родительском классе
+        System.out.println("Elf " + name + " is shooting from " + this.weapon);
     }
 
     @Override
     public void showInfo() {
-        super.showInfo();
-        System.out.println("Age: " + this.age);
+        super.showInfo(); // Родитель выведет имя и оружие
+        System.out.println("Age: " + this.age); // А мы добавим возраст
     }
 }
